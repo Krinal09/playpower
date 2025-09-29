@@ -1,16 +1,6 @@
 import React, { useMemo, useState } from 'react'
-import type { Note, NoteId } from '../util/types'
 
-type Props = {
-	notes: Note[]
-	selectedId: NoteId | null
-	onSelect: (id: NoteId) => void
-	onCreate: () => void
-	onDelete: (id: NoteId) => void
-	onPin: (id: NoteId) => void
-}
-
-export const NotesPanel: React.FC<Props> = ({ notes, selectedId, onSelect, onCreate, onDelete, onPin }) => {
+export const NotesPanel = ({ notes, selectedId, onSelect, onDelete, onPin }) => {
 	const [query, setQuery] = useState('')
 
 	const filtered = useMemo(() => {

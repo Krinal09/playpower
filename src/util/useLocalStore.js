@@ -1,0 +1,16 @@
+import { useEffect, useState } from 'react'
+
+export function useLocalStore(key, initial) {
+	const [state, setState] = useState(() => {
+		const raw = localStorage.getItem(key)
+		return raw ? JSON.parse(raw) : initial
+	})
+
+	useEffect(() => {
+		localStorage.setItem(key, JSON.stringify(state))
+	}, [key, state])
+
+	return [state, setState]
+}
+
+

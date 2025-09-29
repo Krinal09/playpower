@@ -1,15 +1,9 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
-import type { Note } from '../../util/types'
+import React, { useEffect, useRef, useState } from 'react'
 import { extractPlainTextFromHtml } from '../../util/noteUtils'
 import { Toolbar } from './Toolbar'
 
-type Props = {
-	note: Note
-	onChange: (note: Note) => void
-}
-
-export const Editor: React.FC<Props> = ({ note, onChange }) => {
-	const editableRef = useRef<HTMLDivElement | null>(null)
+export const Editor = ({ note, onChange }) => {
+	const editableRef = useRef(null)
 	const [title, setTitle] = useState(note.title)
 
 	useEffect(() => {
@@ -19,7 +13,7 @@ export const Editor: React.FC<Props> = ({ note, onChange }) => {
 		}
 	}, [note.id])
 
-	function exec(cmd: string, value?: string) {
+	function exec(cmd, value) {
 		document.execCommand(cmd, false, value)
 		editableRef.current?.focus()
 		persist()
@@ -27,7 +21,7 @@ export const Editor: React.FC<Props> = ({ note, onChange }) => {
 
 	function persist() {
 		const html = editableRef.current?.innerHTML || ''
-		const updated: Note = {
+		const updated = {
 			...note,
 			title,
 			html,

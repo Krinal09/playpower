@@ -1,7 +1,6 @@
 import { v4 as uuidv4 } from 'uuid'
-import type { Note } from './types'
 
-export function createEmptyNote(): Note {
+export function createEmptyNote() {
 	return {
 		id: uuidv4(),
 		title: '',
@@ -14,7 +13,7 @@ export function createEmptyNote(): Note {
 	}
 }
 
-export function extractPlainTextFromHtml(html: string): string {
+export function extractPlainTextFromHtml(html) {
 	const div = document.createElement('div')
 	div.innerHTML = html
 	return div.textContent || div.innerText || ''

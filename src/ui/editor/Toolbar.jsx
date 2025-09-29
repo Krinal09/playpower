@@ -1,10 +1,6 @@
 import React from 'react'
 
-type Props = {
-	onExec: (cmd: string, value?: string) => void
-}
-
-export const Toolbar: React.FC<Props> = ({ onExec }) => {
+export const Toolbar = ({ onExec }) => {
 	return (
 		<div className="toolbar">
 			<button className="icon" onClick={() => onExec('bold')} title="Bold"><b>B</b></button>

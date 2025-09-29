@@ -2,12 +2,11 @@ import React, { useMemo, useState } from 'react'
 import { NotesPanel } from './NotesPanel'
 import { Editor } from './editor/Editor'
 import { useLocalStore } from '../util/useLocalStore'
-import type { Note, NoteId } from '../util/types'
 import { createEmptyNote } from '../util/noteUtils'
 
-export const App: React.FC = () => {
-	const [notes, setNotes] = useLocalStore<Note[]>('pp-notes', [])
-	const [selectedId, setSelectedId] = useState<NoteId | null>(null)
+export const App = () => {
+	const [notes, setNotes] = useLocalStore('pp-notes', [])
+	const [selectedId, setSelectedId] = useState(null)
 
 	const selectedNote = useMemo(() => notes.find(n => n.id === selectedId) || null, [notes, selectedId])
 
@@ -17,16 +16,16 @@ export const App: React.FC = () => {
 		setSelectedId(newNote.id)
 	}
 
-	function handleDelete(id: NoteId) {
+	function handleDelete(id) {
 		setNotes(prev => prev.filter(n => n.id !== id))
 		if (selectedId === id) setSelectedId(null)
 	}
 
-	function handleUpdate(updated: Note) {
+	function handleUpdate(updated) {
 		setNotes(prev => prev.map(n => (n.id === updated.id ? updated : n)))
 	}
 
-	function handlePin(id: NoteId) {
+	function handlePin(id) {
 		setNotes(prev => prev.map(n => (n.id === id ? { ...n, pinned: !n.pinned, updatedAt: Date.now() } : n)).sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt))
 	}
 
@@ -43,7 +42,6 @@ export const App: React.FC = () => {
 					notes={notes}
 					selectedId={selectedId}
 					onSelect={setSelectedId}
-					onCreate={handleCreate}
 					onDelete={handleDelete}
 					onPin={handlePin}
 				/>
