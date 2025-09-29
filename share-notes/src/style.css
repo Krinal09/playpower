@@ -1,0 +1,35 @@
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; color: #0f172a; background: #f6f7fb; }
+:root { --panel: #ffffff; --border: #e6e6e6; --muted: #6b7280; --accent: #2563eb; --shadow: 0 6px 24px rgba(15, 23, 42, 0.08); }
+
+.app-root { display: grid; grid-template-columns: 300px 1fr; height: 100vh; }
+.panel { border-right: 1px solid var(--border); background: var(--panel); display: flex; flex-direction: column; }
+.panel-header { display: flex; gap: 8px; padding: 12px; border-bottom: 1px solid var(--border); align-items: center; }
+.panel-header .search { display: flex; gap: 8px; align-items: center; flex: 1; border: 1px solid var(--border); background: #fbfbfd; padding: 6px 10px; border-radius: 10px; }
+.panel-header .search input { flex: 1; border: none; outline: none; background: transparent; }
+.panel-header button.ghost { padding: 8px 12px; border: 1px solid var(--border); background: #fff; border-radius: 10px; cursor: pointer; }
+.note-list { list-style: none; padding: 0; margin: 0; overflow: auto; }
+.note-item { padding: 12px 12px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s ease; }
+.note-item:hover { background: #f8fafc; }
+.note-item.selected { background: #eef2ff; }
+.note-item .row { display: flex; align-items: center; justify-content: space-between; }
+.note-item .title { font-weight: 600; }
+.note-item .actions .icon { margin-left: 6px; background: transparent; border: none; cursor: pointer; font-size: 16px; }
+.note-item .actions .pin.active { filter: hue-rotate(300deg); }
+.note-item .snippet { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+.editor-area { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.editor { max-width: 920px; margin: 16px auto; padding: 16px 24px; display: flex; flex-direction: column; gap: 10px; }
+.editor .title { font-size: 22px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); background: #fff; }
+.toolbar { display: flex; gap: 8px; border: 1px solid var(--border); background: var(--panel); padding: 8px; border-radius: 12px; position: sticky; top: 10px; z-index: 2; box-shadow: var(--shadow); }
+.toolbar .divider { width: 1px; background: var(--border); margin: 0 4px; }
+.toolbar button.icon { padding: 6px 10px; border: 1px solid var(--border); background: #f9fafb; border-radius: 10px; cursor: pointer; }
+.toolbar select.select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 10px; }
+.editable { min-height: 60vh; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: #fff; box-shadow: var(--shadow); }
+.empty-state { color: var(--muted); margin: auto; }
+
+.shell { display: grid; grid-template-rows: auto 1fr; height: 100vh; }
+.topbar { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--border); background: var(--panel); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 3; }
+.brand { font-weight: 700; letter-spacing: 0.3px; }
+.top-actions .primary { background: var(--accent); color: #fff; border: none; padding: 8px 12px; border-radius: 10px; cursor: pointer; }
+
+@media (max-width: 900px) { .app-root { grid-template-columns: 1fr; } .panel { height: 40vh; } .editor-area { height: auto; } }
